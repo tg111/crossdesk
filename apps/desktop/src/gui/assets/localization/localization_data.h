@@ -690,6 +690,11 @@ inline constexpr TranslationRow kTranslationRows[] = {
   {"{0} 字节", {"{0} 字节", "{0} bytes", "{0} байт", "{0} 位元組", "{0} バイト", "{0}바이트", "{0} Byte", "{0} octets", "{0} bytes", "{0} bytes", "{0} bayt", "{0} בתים"}},
   {"Could not update the existing login entry", {"Windows 未能更新静默启动所用的登录任务，登录后可能会显示 CrossDesk 主窗口。", "Windows could not update the task used for silent startup. The CrossDesk window may open when you sign in.", "Windows не удалось обновить задачу для запуска в области уведомлений. При входе в систему может открыться окно CrossDesk.", "Windows 無法更新靜默啟動所用的登入工作，登入後可能會顯示 CrossDesk 主視窗。", "Windows がサイレント起動用のタスクを更新できませんでした。サインイン時に CrossDesk のウィンドウが開くことがあります。", "Windows에서 백그라운드 시작 작업을 업데이트하지 못했습니다. 로그인할 때 CrossDesk 창이 열릴 수 있습니다.", "Windows konnte die Aufgabe für den Start im Infobereich nicht aktualisieren. Bei der Anmeldung kann sich das CrossDesk-Fenster öffnen.", "Windows n’a pas pu mettre à jour la tâche de démarrage silencieux. La fenêtre de CrossDesk peut s’ouvrir à la connexion.", "Windows no pudo actualizar la tarea de inicio silencioso. La ventana de CrossDesk puede abrirse al iniciar sesión.", "O Windows não conseguiu atualizar a tarefa de inicialização silenciosa. A janela do CrossDesk pode abrir ao entrar na conta.", "Windows sessiz başlatma görevini güncelleyemedi. Oturum açtığınızda CrossDesk penceresi açılabilir.", "ל־Windows לא הייתה אפשרות לעדכן את משימת ההפעלה השקטה. החלון של CrossDesk עשוי להיפתח בעת הכניסה למערכת."}},
   {"Startup settings will be retried on the next launch", {"CrossDesk 将在下次启动时自动重试更新自启设置。", "CrossDesk will try to update your startup settings again the next time it starts.", "При следующем запуске CrossDesk снова попытается обновить параметры автозапуска.", "CrossDesk 會在下次啟動時自動重試更新自動啟動設定。", "CrossDesk は次回の起動時に自動起動設定の更新を再試行します。", "다음에 CrossDesk를 시작하면 자동 시작 설정 업데이트를 다시 시도합니다.", "CrossDesk versucht beim nächsten Start erneut, die Autostart-Einstellungen zu aktualisieren.", "CrossDesk réessaiera de mettre à jour les paramètres de démarrage à son prochain lancement.", "CrossDesk volverá a intentar actualizar la configuración de inicio la próxima vez que se abra.", "O CrossDesk tentará atualizar as configurações de inicialização na próxima vez que for aberto.", "CrossDesk bir sonraki açılışta otomatik başlatma ayarlarını güncellemeyi yeniden deneyecek.", "בהפעלה הבאה CrossDesk ינסה שוב לעדכן את הגדרות ההפעלה האוטומטית."}},
+  {"修饰键映射", {"修饰键映射", "Modifier key mapping", "Назначение клавиш-модификаторов", "修飾鍵對應", "修飾キーの割り当て", "보조 키 매핑", "Zuordnung der Sondertasten", "Correspondance des touches de modification", "Asignación de teclas modificadoras", "Mapeamento de teclas modificadoras", "Değiştirici tuş eşlemesi", "מיפוי מקשי שינוי"}},
+  {"默认", {"默认", "Default", "По умолчанию", "預設", "デフォルト", "기본값", "Standard", "Par défaut", "Predeterminado", "Padrão", "Varsayılan", "ברירת מחדל"}},
+  {"按键盘位置（⌃⌥⌘ → Ctrl Win Alt）", {"按键盘位置（⌃⌥⌘ → Ctrl Win Alt）", "By key position (⌃⌥⌘ → Ctrl Win Alt)", "По расположению (⌃⌥⌘ → Ctrl Win Alt)", "依鍵盤位置（⌃⌥⌘ → Ctrl Win Alt）", "キー位置どおり（⌃⌥⌘ → Ctrl Win Alt）", "키 위치 기준 (⌃⌥⌘ → Ctrl Win Alt)", "Nach Tastenposition (⌃⌥⌘ → Ctrl Win Alt)", "Selon la position (⌃⌥⌘ → Ctrl Win Alt)", "Según la posición (⌃⌥⌘ → Ctrl Win Alt)", "Pela posição (⌃⌥⌘ → Ctrl Win Alt)", "Tuş konumuna göre (⌃⌥⌘ → Ctrl Win Alt)", "לפי מיקום המקשים (⌃⌥⌘ → Ctrl Win Alt)"}},
+  {"按键盘位置（Ctrl Win Alt → ⌃⌥⌘）", {"按键盘位置（Ctrl Win Alt → ⌃⌥⌘）", "By key position (Ctrl Win Alt → ⌃⌥⌘)", "По расположению (Ctrl Win Alt → ⌃⌥⌘)", "依鍵盤位置（Ctrl Win Alt → ⌃⌥⌘）", "キー位置どおり（Ctrl Win Alt → ⌃⌥⌘）", "키 위치 기준 (Ctrl Win Alt → ⌃⌥⌘)", "Nach Tastenposition (Ctrl Win Alt → ⌃⌥⌘)", "Selon la position (Ctrl Win Alt → ⌃⌥⌘)", "Según la posición (Ctrl Win Alt → ⌃⌥⌘)", "Pela posição (Ctrl Win Alt → ⌃⌥⌘)", "Tuş konumuna göre (Ctrl Win Alt → ⌃⌥⌘)", "לפי מיקום המקשים (Ctrl Win Alt → ⌃⌥⌘)"}},
+  {"自定义", {"自定义", "Custom", "Пользовательский", "自定義", "カスタム", "커스텀", "Benutzerdefiniert", "Personnalisé", "Personalizado", "Personalizado", "Özel", "מותאם אישית"}},
 };
 
 struct NamedTranslation { const char* name; const char* literal; };
@@ -1008,6 +1013,11 @@ inline constexpr NamedTranslation kNamedTranslations[] = {
   {"swap_macos_ctrl_cmd", "控制 macOS 时互换 Ctrl 与 Command"},
   {"swap_macos_ctrl_cmd_hint", "控制 macOS 时，Ctrl 对应 Command，Win 或 Super 对应 Control。"},
   {"stream_swap_ctrl_cmd", "互换 Ctrl 与 Command"},
+  {"modifier_mapping", "修饰键映射"},
+  {"modifier_preset_default", "默认"},
+  {"modifier_preset_position_from_macos", "按键盘位置（⌃⌥⌘ → Ctrl Win Alt）"},
+  {"modifier_preset_position_to_macos", "按键盘位置（Ctrl Win Alt → ⌃⌥⌘）"},
+  {"modifier_preset_custom", "自定义"},
   {"microphone_windows_enable", "共享本机麦克风。被控 Windows 电脑需安装标准版 VB-CABLE。"},
   {"microphone_windows_remote_error", "请在被控 Windows 电脑上确认已安装标准版 VB-CABLE（vb-audio.com/Cable/），且已启用 CABLE Input。再点击麦克风重试，并在远端应用中选择 CABLE Output。"},
   {"receive_microphone", "接收远端麦克风"},
@@ -1620,6 +1630,11 @@ inline constexpr const char* kSlintLiterals[] = {
   X(swap_macos_ctrl_cmd) \
   X(swap_macos_ctrl_cmd_hint) \
   X(stream_swap_ctrl_cmd) \
+  X(modifier_mapping) \
+  X(modifier_preset_default) \
+  X(modifier_preset_position_from_macos) \
+  X(modifier_preset_position_to_macos) \
+  X(modifier_preset_custom) \
   X(microphone_windows_enable) \
   X(microphone_windows_remote_error) \
   X(receive_microphone) \
