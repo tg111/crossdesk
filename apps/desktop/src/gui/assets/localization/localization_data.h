@@ -694,6 +694,8 @@ inline constexpr TranslationRow kTranslationRows[] = {
   {"默认", {"默认", "Default", "По умолчанию", "預設", "デフォルト", "기본값", "Standard", "Par défaut", "Predeterminado", "Padrão", "Varsayılan", "ברירת מחדל"}},
   {"按键盘位置（⌃⌥⌘ → Ctrl Win Alt）", {"按键盘位置（⌃⌥⌘ → Ctrl Win Alt）", "By key position (⌃⌥⌘ → Ctrl Win Alt)", "По расположению (⌃⌥⌘ → Ctrl Win Alt)", "依鍵盤位置（⌃⌥⌘ → Ctrl Win Alt）", "キー位置どおり（⌃⌥⌘ → Ctrl Win Alt）", "키 위치 기준 (⌃⌥⌘ → Ctrl Win Alt)", "Nach Tastenposition (⌃⌥⌘ → Ctrl Win Alt)", "Selon la position (⌃⌥⌘ → Ctrl Win Alt)", "Según la posición (⌃⌥⌘ → Ctrl Win Alt)", "Pela posição (⌃⌥⌘ → Ctrl Win Alt)", "Tuş konumuna göre (⌃⌥⌘ → Ctrl Win Alt)", "לפי מיקום המקשים (⌃⌥⌘ → Ctrl Win Alt)"}},
   {"按键盘位置（Ctrl Win Alt → ⌃⌥⌘）", {"按键盘位置（Ctrl Win Alt → ⌃⌥⌘）", "By key position (Ctrl Win Alt → ⌃⌥⌘)", "По расположению (Ctrl Win Alt → ⌃⌥⌘)", "依鍵盤位置（Ctrl Win Alt → ⌃⌥⌘）", "キー位置どおり（Ctrl Win Alt → ⌃⌥⌘）", "키 위치 기준 (Ctrl Win Alt → ⌃⌥⌘)", "Nach Tastenposition (Ctrl Win Alt → ⌃⌥⌘)", "Selon la position (Ctrl Win Alt → ⌃⌥⌘)", "Según la posición (Ctrl Win Alt → ⌃⌥⌘)", "Pela posição (Ctrl Win Alt → ⌃⌥⌘)", "Tuş konumuna göre (Ctrl Win Alt → ⌃⌥⌘)", "לפי מיקום המקשים (Ctrl Win Alt → ⌃⌥⌘)"}},
+  {"发送系统快捷键", {"发送系统快捷键", "Send system shortcuts", "Передавать системные сочетания клавиш", "傳送系統快速鍵", "システムショートカットを送信", "시스템 단축키 보내기", "Systemkurzbefehle senden", "Envoyer les raccourcis système", "Enviar atajos del sistema", "Enviar atalhos do sistema", "Sistem kısayollarını gönder", "שליחת קיצורי המערכת"}},
+  {"会话窗口获得焦点时，将 ⌘Tab、⌘空格、⌃← / ⌃→ 等系统快捷键发送到远端，不在本机执行。辅助功能快捷键除外。", {"会话窗口获得焦点时，将 ⌘Tab、⌘空格、⌃← / ⌃→ 等系统快捷键发送到远端，不在本机执行。辅助功能快捷键除外。", "While the session window has focus, system shortcuts such as ⌘Tab, ⌘Space, and ⌃← / ⌃→ are sent to the remote device instead of running locally. Accessibility shortcuts are not affected.", "Пока окно сеанса активно, системные сочетания клавиш, например ⌘Tab, ⌘Space и ⌃← / ⌃→, передаются на удалённое устройство и не выполняются локально. Сочетания универсального доступа не затрагиваются.", "工作階段視窗取得焦點時，將 ⌘Tab、⌘空白鍵、⌃← / ⌃→ 等系統快速鍵傳送到遠端，不在本機執行。輔助使用快速鍵除外。", "セッションウインドウにフォーカスがある間、⌘Tab、⌘Space、⌃← / ⌃→ などのシステムショートカットをローカルで実行せずにリモートへ送信します。アクセシビリティのショートカットは対象外です。", "세션 창에 포커스가 있는 동안 ⌘Tab, ⌘Space, ⌃← / ⌃→ 등 시스템 단축키를 로컬에서 실행하지 않고 원격 기기로 보냅니다. 손쉬운 사용 단축키는 제외됩니다.", "Solange das Sitzungsfenster aktiv ist, werden Systemkurzbefehle wie ⌘Tab, ⌘Leertaste und ⌃← / ⌃→ an das entfernte Gerät gesendet statt lokal ausgeführt. Kurzbefehle der Bedienungshilfen sind ausgenommen.", "Lorsque la fenêtre de session est active, les raccourcis système comme ⌘Tab, ⌘Espace et ⌃← / ⌃→ sont envoyés à l’appareil distant au lieu d’être exécutés localement. Les raccourcis d’accessibilité ne sont pas concernés.", "Mientras la ventana de la sesión tiene el foco, los atajos del sistema como ⌘Tab, ⌘Espacio y ⌃← / ⌃→ se envían al dispositivo remoto en lugar de ejecutarse localmente. Los atajos de accesibilidad no se ven afectados.", "Enquanto a janela da sessão estiver em foco, atalhos do sistema como ⌘Tab, ⌘Espaço e ⌃← / ⌃→ são enviados ao dispositivo remoto em vez de executados localmente. Os atalhos de acessibilidade não são afetados.", "Oturum penceresi odaktayken ⌘Tab, ⌘Boşluk ve ⌃← / ⌃→ gibi sistem kısayolları yerel olarak çalıştırılmak yerine uzak cihaza gönderilir. Erişilebilirlik kısayolları etkilenmez.", "כשחלון ההפעלה בפוקוס, קיצורי מערכת כמו ⌘Tab,‏ ⌘Space ו-⌃← / ⌃→ נשלחים למכשיר המרוחק במקום לפעול במחשב המקומי. קיצורי נגישות אינם מושפעים."}},
   {"自定义", {"自定义", "Custom", "Пользовательский", "自定義", "カスタム", "커스텀", "Benutzerdefiniert", "Personnalisé", "Personalizado", "Personalizado", "Özel", "מותאם אישית"}},
 };
 
@@ -1018,6 +1020,8 @@ inline constexpr NamedTranslation kNamedTranslations[] = {
   {"modifier_preset_position_from_macos", "按键盘位置（⌃⌥⌘ → Ctrl Win Alt）"},
   {"modifier_preset_position_to_macos", "按键盘位置（Ctrl Win Alt → ⌃⌥⌘）"},
   {"modifier_preset_custom", "自定义"},
+  {"send_system_shortcuts", "发送系统快捷键"},
+  {"send_system_shortcuts_hint", "会话窗口获得焦点时，将 ⌘Tab、⌘空格、⌃← / ⌃→ 等系统快捷键发送到远端，不在本机执行。辅助功能快捷键除外。"},
   {"microphone_windows_enable", "共享本机麦克风。被控 Windows 电脑需安装标准版 VB-CABLE。"},
   {"microphone_windows_remote_error", "请在被控 Windows 电脑上确认已安装标准版 VB-CABLE（vb-audio.com/Cable/），且已启用 CABLE Input。再点击麦克风重试，并在远端应用中选择 CABLE Output。"},
   {"receive_microphone", "接收远端麦克风"},
@@ -1635,6 +1639,8 @@ inline constexpr const char* kSlintLiterals[] = {
   X(modifier_preset_position_from_macos) \
   X(modifier_preset_position_to_macos) \
   X(modifier_preset_custom) \
+  X(send_system_shortcuts) \
+  X(send_system_shortcuts_hint) \
   X(microphone_windows_enable) \
   X(microphone_windows_remote_error) \
   X(receive_microphone) \
