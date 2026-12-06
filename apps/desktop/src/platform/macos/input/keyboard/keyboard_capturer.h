@@ -52,6 +52,11 @@ class PlatformKeyboardCapturer final : public KeyboardCapturer {
   std::unordered_map<CGKeyCode, CapturedKeyPress<CGEventTimestamp>> presses_;
   MacFullscreenShortcut fullscreen_shortcut_;
   CGEventFlags captured_modifier_sides_ = 0;
+  // The system shortcut mode to restore, or -1 while they are not turned off.
+  int saved_hot_key_mode_ = -1;
+
+  void DisableSystemHotKeys();
+  void RestoreSystemHotKeys();
 
  public:
   bool caps_lock_flag_ = false;

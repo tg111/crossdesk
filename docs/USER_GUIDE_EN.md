@@ -239,6 +239,8 @@ When controlling between macOS and Windows / Linux, use **Video settings → Mod
 
 A mapping change made while a modifier is held takes effect after all modifiers are released.
 
+On a macOS controller with Accessibility permission, system shortcuts such as `⌘Tab`, `⌘Space`, and `⌃←` / `⌃→` are sent to the host while the session window has focus (for example, a mapped `Alt+Tab` switches apps on the host) instead of running locally; accessibility shortcuts are not affected. Local shortcuts return when the session window loses focus, for example when you click outside it.
+
 For Windows, macOS, and Linux X11 hosts, **Video settings → Resolution** also lists supported desktop resolutions for the selected monitor. Changes take effect without reconnecting; when the last controller disconnects, the display mode from before the first change is restored. Linux requires X11 capture and a RandR-capable display server. Wayland, XWayland, and custom scaling or panning configurations are not supported. Choices come from the monitor or virtual display server; no additional modes are created for virtual screens that expose only one mode.
 
 <p align="center">

@@ -5,6 +5,7 @@
 #include <IOKit/hidsystem/IOHIDLib.h>
 #include <IOKit/hidsystem/IOHIDParameter.h>
 
+#include <dlfcn.h>
 #include <unistd.h>
 
 #include <cstdint>
@@ -41,6 +42,32 @@ constexpr ModifierPair kModifierPairs[] = {
     {kCGEventFlagMaskCommand, {{kVK_Command, NX_DEVICELCMDKEYMASK},
                                {kVK_RightCommand, NX_DEVICERCMDKEYMASK}}},
 };
+
+// Command-Tab, Command-Space, Control-arrows and the other system shortcuts
+// are handled by the window server before the session tap sees them. While
+// the tap owns the keyboard they are turned off for this process, except the
+// accessibility ones, so they reach the remote host.
+using CGSConnectionID = int;
+constexpr int kCGSGlobalHotKeyModeMask = 3;
+constexpr int kCGSGlobalHotKeyDisableExceptUniversalAccess = 2;
+
+struct SystemHotKeyApi {
+  CGSConnectionID (*connection)();
+  CGError (*get_mode)(CGSConnectionID, int*);
+  CGError (*set_mode)(CGSConnectionID, int);
+};
+
+const SystemHotKeyApi* GetSystemHotKeyApi() {
+  static const SystemHotKeyApi api{
+      reinterpret_cast<CGSConnectionID (*)()>(
+          dlsym(RTLD_DEFAULT, "CGSMainConnectionID")),
+      reinterpret_cast<CGError (*)(CGSConnectionID, int*)>(
+          dlsym(RTLD_DEFAULT, "CGSGetGlobalHotKeyOperatingMode")),
+      reinterpret_cast<CGError (*)(CGSConnectionID, int)>(
+          dlsym(RTLD_DEFAULT, "CGSSetGlobalHotKeyOperatingMode")),
+  };
+  return api.connection && api.get_mode && api.set_mode ? &api : nullptr;
+}
 
 }  // namespace
 
@@ -333,10 +360,36 @@ int PlatformKeyboardCapturer::Hook(OnKeyAction on_key_action, void* user_ptr) {
   }
 
   CGEventTapEnable(event_tap_, true);
+  if (on_key_action) DisableSystemHotKeys();
   return 0;
 }
 
+void PlatformKeyboardCapturer::DisableSystemHotKeys() {
+  const auto* api = GetSystemHotKeyApi();
+  if (!api || saved_hot_key_mode_ >= 0) return;
+  const auto connection = api->connection();
+  int mode = 0;
+  if (api->get_mode(connection, &mode) != kCGErrorSuccess) return;
+  // The low bits hold the mode; leave shortcuts already turned off alone.
+  if ((mode & kCGSGlobalHotKeyModeMask) != 0) return;
+  if (api->set_mode(connection, kCGSGlobalHotKeyDisableExceptUniversalAccess) ==
+      kCGErrorSuccess) {
+    saved_hot_key_mode_ = mode;
+  } else {
+    LOG_ERROR("Failed to turn off system shortcuts");
+  }
+}
+
+void PlatformKeyboardCapturer::RestoreSystemHotKeys() {
+  const auto* api = GetSystemHotKeyApi();
+  if (!api || saved_hot_key_mode_ < 0) return;
+  if (api->set_mode(api->connection(), saved_hot_key_mode_) != kCGErrorSuccess)
+    LOG_ERROR("Failed to restore system shortcuts");
+  saved_hot_key_mode_ = -1;
+}
+
 int PlatformKeyboardCapturer::Unhook() {
+  RestoreSystemHotKeys();
   presses_.clear();
   if (release_source_) {
     CFRunLoopRemoveSource(CFRunLoopGetCurrent(), release_source_, kCFRunLoopCommonModes);

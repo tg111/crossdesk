@@ -45,6 +45,24 @@ int main() {
 
   capture.Unhook();
   ok &= Expect(!capture.IsHookActive(), "A removed tap is inactive");
+
+  if (const auto* api = crossdesk::GetSystemHotKeyApi()) {
+    const auto connection = api->connection();
+    int before = -1;
+    int during = -1;
+    int after = -1;
+    api->get_mode(connection, &before);
+    tap_enabled = true;
+    capture.Hook([](int, bool, uint32_t, bool, void*) {}, nullptr);
+    api->get_mode(connection, &during);
+    capture.Unhook();
+    api->get_mode(connection, &after);
+    ok &= Expect((before & crossdesk::kCGSGlobalHotKeyModeMask) != 0 ||
+                     (during & crossdesk::kCGSGlobalHotKeyModeMask) ==
+                         crossdesk::kCGSGlobalHotKeyDisableExceptUniversalAccess,
+                 "System shortcuts are off while the tap owns the keyboard");
+    ok &= Expect(after == before, "System shortcuts are restored on unhook");
+  }
   if (ok) std::cout << "macOS keyboard tap state: PASS\n";
   return ok ? 0 : 1;
 }
